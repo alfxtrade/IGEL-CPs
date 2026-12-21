@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web ALFxTrade</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<button id="toggleSidebar" class="toggle-sidebar" type="button">
+    ☰
+</button>
+
+
+<div class="sidebar">
+    <div class="sidebar-logo">
+        ALF<span>x</span>TRADE
+    </div>
+
+    <p class="sidebar-title">MAIN MENU</p>
+
+    <a href="#trading-dashboard">
+        <span>▦</span> Dashboard
+    </a>
+
+    <a href="#trading-journal">
+        <span>▤</span> Trading Journal
+    </a>
+
+    <a href="#risk-calculator">
+        <span>◎</span> Risk Reward
+    </a>
+
+    <a href="#lot-calculator">
+        <span>◈</span> Lot Calculator
+    </a>
+
+    <a href="#trading-performance">
+        <span>▥</span> Performance
+    </a>
+
+    <a href="#equity-curve">
+        <span>⌁</span> Equity Curve
+    </a>
+</div>
+
+    <div class="sidebar-logo">
+        ALF<span>x</span>TRADE
+    </div>
+
+    <p class="sidebar-title">MAIN MENU</p>
+
+    <a href="#trading-dashboard">Dashboard</a>
+    <a href="#trading-journal">Trading Journal</a>
+    <a href="#risk-calculator">Risk Reward</a>
+    <a href="#lot-calculator">Lot Calculator</a>
+    <a href="#trading-performance">Performance</a>
+    <a href="#equity-curve">Equity Curve</a>
+</div>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">ALF<span>x</span>TRADE</div>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#program">Program</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <p class="subtitle">WELCOME TO ALFxTRADE</p>
+
+        <h1>TRADE WITH<br><span>KNOWLEDGE</span></h1>
+
+        <p class="description">
+            Belajar memahami market Forex dan Gold
+            melalui analisis teknikal dan fundamental.
+        </p>
+
+        <a href="#program" class="btn">EXPLORE PROGRAM</a>
+    </section>
+
+    <section class="about" id="about">
+        <h2>ABOUT ALFxTRADE</h2>
+        <p>
+            Komunitas edukasi trading untuk belajar,
+            berkembang, dan memahami market bersama.
+        </p>
+    </section>
+
+    <section class="program" id="program">
+        <h2>OUR PROGRAM</h2>
+
+        <div class="program-card">
+            <h3>Technical Analysis</h3>
+            <p>Belajar SNR, ICT, SMC dan Liquidity.</p>
+        </div>
+
+        <div class="program-card">
+            <h3>Market Education</h3>
+            <p>Memahami Forex, XAUUSD dan fundamental.</p>
+        </div>
+    </section>
+
+<section class="calculator" id="risk-calculator">
+    <h2>RISK REWARD CALCULATOR</h2>
+
+    <label>Entry Price</label>
+    <input type="number" id="entry" placeholder="Contoh: 4300">
+
+    <label>Stop Loss</label>
+    <input type="number" id="sl" placeholder="Contoh: 4290">
+
+    <label>Take Profit</label>
+    <input type="number" id="tp" placeholder="Contoh: 4320">
+
+    <button onclick="hitungRR()">Hitung Risk Reward</button>
+
+    <h3 id="hasil">Hasil akan muncul di sini</h3>
+</section>
+
+<section class="calculator" id="lot-calculator">
+    <h2>XAUUSD LOT CALCULATOR</h2>
+
+    <label>Modal Akun (USD)</label>
+    <input type="number" id="modal" placeholder="Contoh: 100">
+
+    <label>Risk (%)</label>
+    <input type="number" id="riskPercent" placeholder="Contoh: 1">
+
+    <label>Entry Price</label>
+    <input type="number" id="lotEntry" placeholder="Contoh: 4300">
+
+    <label>Stop Loss</label>
+    <input type="number" id="lotSL" placeholder="Contoh: 4290">
+
+    <label>Contract Size (Ounce per Lot)</label>
+    <input type="number" id="contractSize" value="100">
+
+    <button type="button" onclick="hitungLot()">
+        HITUNG LOT
+    </button>
+
+    <h3 id="hasilLot">Hasil lot akan muncul di sini</h3>
+</section>
+
+    <footer id="contact">
+        <p>© 2026 ALFxTrade. All Rights Reserved.</p>
+    </footer>
+<script src="script.js" defer></script>
+
+<section class="dashboard" id="trading-dashboard">
+
+    <div class="dashboard-header">
+        <div>
+            <p class="dashboard-greeting">WELCOME BACK</p>
+            <h2>ALFxTrade Dashboard</h2>
+            <p class="dashboard-description">
+                Monitor your trading performance and statistics.
+            </p>
+        </div>
+
+        <div class="market-status">
+            <span class="status-dot"></span>
+            MARKET MONITOR
+        </div>
+        <div class="dashboard-clock">
+    <p id="dashboardDate">Memuat tanggal...</p>
+    <h3 id="dashboardTime">00:00:00</h3>
+</div>
+    </div>
+
+
+<div class="dashboard-summary">
+
+    <div class="summary-card">
+        <p>STARTING BALANCE</p>
+        <h3 id="summaryStarting">$0.00</h3>
+    </div>
+
+    <div class="summary-card">
+        <p>CURRENT EQUITY</p>
+        <h3 id="summaryEquity">$0.00</h3>
+    </div>
+
+    <div class="summary-card">
+        <p>TOTAL PROFIT</p>
+        <h3 id="summaryProfit">$0.00</h3>
+    </div>
+
+    <div class="summary-card">
+        <p>TOTAL LOSS</p>
+        <h3 id="summaryLoss">$0.00</h3>
+    </div>
+
+</div>
+
+    <div class="dashboard-grid">
+<div class="dashboard-card">
+    <p>Profit Factor</p>
+    <h3 id="profitFactor">0.00</h3>
+</div>
+        <div class="dashboard-card">
+            <p>Total Transaksi</p>
+            <h3 id="totalTransaksi">0</h3>
+        </div>
+<div class="dashboard-card">
+    <p>Total P&L</p>
+    <h3 id="totalPL">$0.00</h3>
+</div>
+        <div class="dashboard-card">
+            <p>Total Profit</p>
+            <h3 id="totalProfit">$0.00</h3>
+        </div>
+
+        <div class="dashboard-card">
+            <p>Total Loss</p>
+            <h3 id="totalLoss">$0.00</h3>
+        </div>
+
+        <div class="dashboard-card">
+            <p>Win Rate</p>
+            <h3 id="winRate">0%</h3>
+        </div>
+<div class="dashboard-card">
+    <p>Best Trade</p>
+    <h3 id="bestTrade">$0.00</h3>
+</div>
+
+<div class="dashboard-card">
+    <p>Worst Trade</p>
+    <h3 id="worstTrade">$0.00</h3>
+</div>
+<div class="dashboard-card">
+    <p>Average Win</p>
+    <h3 id="averageWin">$0.00</h3>
+</div>
+
+<div class="dashboard-card">
+    <p>Average Loss</p>
+    <h3 id="averageLoss">$0.00</h3>
+</div>
+
+<div class="dashboard-card">
+    <p>Max Consecutive Wins</p>
+    <h3 id="maxWins">0</h3>
+</div>
+
+<div class="dashboard-card">
+    <p>Max Consecutive Losses</p>
+    <h3 id="maxLosses">0</h3>
+</div>
+
+<div class="dashboard-card">
+    <p>Recovery Factor</p>
+    <h3 id="recoveryFactor">0.00</h3>
+</div>
+
+<div class="dashboard-card">
+    <p>Expectancy</p>
+    <h3 id="expectancy">$0.00</h3>
+</div>
+
+<div class="dashboard-card">
+    <p>Risk of Ruin</p>
+    <h3 id="riskOfRuin">0%</h3>
+</div>
+
+<div class="dashboard-card">
+    <p>Maximum Drawdown</p>
+    <h3 id="maxDrawdownPercent">0%</h3>
+</div>
+    <h3 id="expectancy">$0.00</h3>
+</div>
+
+<section class="dashboard" id="trading-performance">
+    <h2>TRADING PERFORMANCE</h2>
+
+    <div class="chart-box">
+        <canvas id="grafikTrading"></canvas>
+    </div>
+</section>
+
+<section class="dashboard" id="equity-curve">
+    <h2>ALFxTrade EQUITY CURVE</h2>
+
+    <div class="chart-box">
+        <h3 id="nilaiEquity" style="color:#38bdf8;">
+            Equity: $0.00
+        </h3>
+
+        <div class="equity-stats">
+
+            <div class="dashboard-card">
+                <p>Starting Balance</p>
+                <h3 id="startingBalance">$0.00</h3>
+            </div>
+
+            <div class="dashboard-card">
+                <p>Current Equity</p>
+                <h3 id="currentEquity">$0.00</h3>
+            </div>
+
+            <div class="dashboard-card">
+                <p>Highest Equity</p>
+                <h3 id="highestEquity">$0.00</h3>
+            </div>
+
+            <div class="dashboard-card">
+                <p>Lowest Equity</p>
+                <h3 id="lowestEquity">$0.00</h3>
+            </div>
+
+            <div class="dashboard-card">
+                <p>Current Drawdown</p>
+                <h3 id="currentDrawdown">0.00%</h3>
+            </div>
+
+            <div class="dashboard-card">
+                <p>Max Drawdown</p>
+                <h3 id="maxDrawdown">0.00%</h3>
+            </div>
+
+        </div>
+
+        <canvas id="grafikEquity"></canvas>
+    </div>
+</section>
+
+<section class="calculator" id="trading-journal">
+    <h2>ALFxTrade Trading Journal</h2>
+
+    <label>Pair</label>
+    <input type="text" id="pair" placeholder="Contoh: XAUUSD">
+
+    <label>Posisi</label>
+    <select id="posisi">
+        <option value="BUY">BUY</option>
+        <option value="SELL">SELL</option>
+    </select>
+
+    <label>Hasil Trading</label>
+    <select id="status">
+        <option value="PROFIT">PROFIT</option>
+        <option value="LOSS">LOSS</option>
+    </select>
+
+    <label>Profit / Loss (USD)</label>
+    <input type="number" id="hasilTrading" placeholder="Contoh: 10">
+
+    <button type="button" onclick="simpanJurnal()">
+        SIMPAN JURNAL
+    </button>
+
+<div class="journal-filter">
+
+    <h3>FILTER TRANSAKSI</h3>
+
+    <input
+        type="text"
+        id="searchPair"
+        placeholder="Cari pair, contoh XAUUSD"
+    >
+
+    <select id="filterStatus">
+        <option value="ALL">Semua Transaksi</option>
+        <option value="PROFIT">PROFIT</option>
+        <option value="LOSS">LOSS</option>
+    </select>
+
+</div>
+
+    <div id="daftarJurnal"></div>
+    <button onclick="exportJurnal()" class="btn-export">
+    EXPORT JURNAL CSV
+</button>
+</section>
+</body>
+</html>
