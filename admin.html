@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ALFxTrade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">ALF<span>x</span>TRADE ADMIN</div>
+        <button id="logoutButton" type="button">LOGOUT</button>
+    </header>
+
+    <main class="admin-container">
+        <h1>ADMIN DASHBOARD</h1>
+        <p>Manajemen Member ALFxTrade</p>
+
+        <section class="admin-stats">
+            <div class="stat-card">
+                <h3>Total Member</h3>
+                <p id="totalMember">0</p>
+            </div>
+        </section>
+
+        <section class="member-table">
+            <h2>DAFTAR MEMBER</h2>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Email</th>
+                            <th>WhatsApp</th>
+                            <th>Status</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody id="memberList">
+                        <tr>
+                            <td colspan="5">Memuat data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
