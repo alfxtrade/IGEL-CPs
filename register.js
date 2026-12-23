@@ -8,6 +8,7 @@ registerForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const nama = document.getElementById("nama").value.trim();
+    const nomor_hp = document.getElementById("nomor_hp").value.trim();
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
 
@@ -17,10 +18,11 @@ registerForm.addEventListener("submit", async function(event) {
         email: email,
         password: password,
         options: {
-            data: {
-                nama_lengkap: nama
-            }
-        }
+    data: {
+        nama_lengkap: nama,
+        nomor_hp: nomor_hp
+    }
+}
     });
 
     if (error) {
