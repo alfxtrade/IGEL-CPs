@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web ALFxTrade</title>
+    <title>ALFxTrade Web Jurnal Management</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -62,18 +62,24 @@
     <a href="#equity-curve">Equity Curve</a>
 </div>
 
-    <header>
-        <nav class="navbar">
-            <div class="logo">ALF<span>x</span>TRADE</div>
+    
+<header>
+    <nav class="navbar">
+        <div class="logo">ALF<span>x</span>TRADE</div>
 
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#program">Program</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#program">Program</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button id="logoutButton" type="button">
+            LOGOUT
+        </button>
+    </nav>
+</header>
+
 
     <section class="hero" id="home">
         <p class="subtitle">WELCOME TO ALFxTRADE</p>
@@ -383,5 +389,8 @@
     EXPORT JURNAL CSV
 </button>
 </section>
+
+<script type="module" src="auth.js"></script>
+
 </body>
 </html>
